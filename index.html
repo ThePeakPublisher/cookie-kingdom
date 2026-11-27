@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171126">
+  <title>Cookie Kingdom — Bake Your Empire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main id="auth-screen" class="auth-wrap">
+    <section class="auth-card">
+      <div class="brand-mark">🍪</div>
+      <p class="eyebrow">WELCOME TO THE KINGDOM</p>
+      <h1>Cookie <span>Kingdom</span></h1>
+      <p class="muted auth-sub">Bake, build, upgrade. Become a cookie legend.</p>
+      <div class="auth-tabs"><button class="tab active" data-tab="login">Log in</button><button class="tab" data-tab="signup">Create account</button></div>
+      <form id="auth-form">
+        <label>Username<input id="auth-username" autocomplete="username" minlength="3" maxlength="20" required placeholder="Your kingdom name"></label>
+        <label id="email-label" class="hidden">Email<input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+        <button class="primary full" id="auth-submit">Enter the kingdom <span>→</span></button>
+      </form>
+      <p id="auth-message" class="message" aria-live="polite"></p>
+      <p class="tiny muted">Your progress is saved to your account.</p>
+    </section>
+  </main>
+
+  <div id="game-screen" class="hidden">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-cookie">🍪</span> COOKIE <b>KINGDOM</b></a>
+      <div class="top-actions"><span class="online-dot"></span><span id="player-name">Player</span><button class="icon-btn" id="settings-open" title="Settings">⚙</button><button class="logout-btn" id="logout">Log out</button></div>
+    </header>
+    <div class="game-layout">
+      <aside class="sidebar">
+        <div class="side-label">YOUR KINGDOM</div>
+        <button class="nav-item active" data-page="bakery">🥐 <span>Bakery</span></button>
+        <button class="nav-item" data-page="upgrades">🛒 <span>Upgrade shop</span></button>
+        <button class="nav-item" data-page="achievements">🏆 <span>Achievements</span></button>
+        <button class="nav-item" data-page="leaderboard">📊 <span>Leaderboard</span></button>
+        <div class="side-divider"></div>
+        <div class="side-label">ACCOUNT</div>
+        <button class="nav-item" id="settings-side">⚙️ <span>Settings</span></button>
+        <button class="nav-item hidden" id="dev-nav">🛠️ <span>Developer</span></button>
+        <button class="nav-item hidden" id="admin-nav">👑 <span>Admin panel</span></button>
+        <div class="sidebar-bottom"><div class="mini-cookie">🍪</div><b>Keep on baking!</b><p>Every click builds your empire.</p></div>
+      </aside>
+
+      <section class="main-area">
+        <div class="welcome-row"><div><p class="eyebrow">YOUR LITTLE CORNER OF THE INTERNET</p><h2 id="page-title">The Royal Bakery</h2><p class="muted" id="page-subtitle">A kingdom is built one cookie at a time.</p></div><div class="rank-pill">✨ <span id="rank-name">Rookie Baker</span></div></div>
+        <section class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">🍪</span><div><small>TOTAL COOKIES</small><strong id="cookie-total">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">⚡</span><div><small>PER SECOND</small><strong id="cps-total">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">👆</span><div><small>YOUR CLICKS</small><strong id="click-total">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">🏅</span><div><small>BEST SCORE</small><strong id="high-total">0</strong></div></article>
+        </section>
+
+        <section id="page-bakery" class="page">
+          <div class="bakery-grid">
+            <article class="panel cookie-panel">
+              <div class="panel-heading"><div><span class="eyebrow">THE MAIN EVENT</span><h3>Fresh from the oven</h3></div><span class="live-tag"><i></i> BAKING</span></div>
+              <div class="cookie-stage"><div class="sparkle s1">✦</div><div class="sparkle s2">✧</div><div class="sparkle s3">✦</div><button id="big-cookie" class="big-cookie" aria-label="Click the cookie">🍪</button><div id="float-layer"></div></div>
+              <div class="click-hint">CLICK THE COOKIE TO BAKE MORE</div>
+              <div class="cookie-bottom"><div><small>COOKIES PER CLICK</small><b id="per-click">+1 🍪</b></div><button id="golden-cookie" class="golden-btn">✨ Lucky bake <span>READY</span></button></div>
+            </article>
+            <article class="panel side-quests">
+              <div class="panel-heading"><div><span class="eyebrow">KINGDOM CHECK-IN</span><h3>Your progress</h3></div><span>📜</span></div>
+              <div class="progress-block"><div class="progress-title"><span>Next milestone</span><b id="milestone-label">100 cookies</b></div><div class="progress-track"><div id="milestone-progress"></div></div><small id="milestone-hint">You're just getting started!</small></div>
+              <div class="quest-row"><span class="quest-icon">👆</span><div><b>Getting clicky</b><small>Click the cookie 25 times</small></div><strong id="quest-clicks">0/25</strong></div>
+              <div class="quest-row"><span class="quest-icon">🏭</span><div><b>Build an empire</b><small>Own 3 upgrades</small></div><strong id="quest-upgrades">0/3</strong></div>
+              <div class="tip-box">💡 <span><b>Baker's tip</b><br>Upgrades keep baking while you plan your next move.</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="page-upgrades" class="page hidden"><div class="section-intro"><h3>Upgrade your bakery</h3><p class="muted">Spend cookies to make even more cookies. That's the whole beautiful plan.</p></div><div id="upgrade-list" class="upgrade-grid"></div></section>
+        <section id="page-achievements" class="page hidden"><div class="section-intro"><h3>Hall of fame</h3><p class="muted">Little milestones. Big baker energy.</p></div><div id="achievement-list" class="achievement-grid"></div></section>
+        <section id="page-leaderboard" class="page hidden"><div class="section-intro"><h3>Kingdom leaderboard</h3><p class="muted">The top bakers in this kingdom.</p></div><div class="panel table-panel"><div class="table-head"><span>RANK</span><span>BAKER</span><span>COOKIES BAKED</span></div><div id="leaderboard-list"><p class="muted pad">Loading the leaderboard...</p></div></div></section>
+
+        <section id="page-dev" class="page hidden"><div class="section-intro"><h3>Developer studio</h3><p class="muted">A peek behind the oven door.</p></div><div class="admin-grid"><div class="panel admin-stat"><span>👥</span><small>REGISTERED BAKERS</small><b id="dev-users">—</b></div><div class="panel admin-stat"><span>🍪</span><small>COOKIES IN KINGDOM</small><b id="dev-cookies">—</b></div><div class="panel admin-stat"><span>🏆</span><small>TOP SCORE</small><b id="dev-top">—</b></div></div><div class="panel admin-note"><h3>Game controls</h3><p class="muted">Developer tools are reserved for the account owner. Use the admin panel for account maintenance.</p><button class="secondary" id="refresh-stats">↻ Refresh game stats</button></div></section>
+
+        <section id="page-admin" class="page hidden"><div class="section-intro"><h3>Kingdom control room 👑</h3><p class="muted">Manage player profiles and game records. Passwords are never visible here.</p></div><div class="panel table-panel"><div class="admin-toolbar"><input id="user-search" placeholder="Search username or email..."><button class="secondary" id="load-users">Refresh accounts</button></div><div class="table-head admin-table-head"><span>PLAYER</span><span>COOKIES</span><span>HIGH SCORE</span><span>ACTIONS</span></div><div id="admin-users"><p class="muted pad">Load accounts to begin.</p></div></div></section>
+      </section>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal hidden"><div class="modal-card"><button class="modal-x" data-close="settings-modal">×</button><span class="eyebrow">YOUR ACCOUNT</span><h2>Settings</h2><label>Display username<input id="settings-username" maxlength="20"></label><div class="setting-row"><div><b>Sound effects</b><small>Little clicks and celebrations</small></div><input id="sound-toggle" type="checkbox" checked></div><div class="setting-row"><div><b>Number formatting</b><small>Use compact cookie counts</small></div><input id="compact-toggle" type="checkbox" checked></div><button class="primary full" id="save-settings">Save settings</button><p id="settings-message" class="message"></p></div></div>
+  <div id="edit-modal" class="modal hidden"><div class="modal-card"><button class="modal-x" data-close="edit-modal">×</button><span class="eyebrow">ADMIN TOOL</span><h2>Edit baker</h2><input type="hidden" id="edit-user-id"><label>Username<input id="edit-username" maxlength="20"></label><label>Cookie balance<input id="edit-cookies" type="number" min="0"></label><label>High score<input id="edit-high" type="number" min="0"></label><div class="modal-actions"><button class="secondary" data-close="edit-modal">Cancel</button><button class="primary" id="save-user">Save changes</button></div><p id="edit-message" class="message"></p></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body></html>
