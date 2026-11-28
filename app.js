@@ -1,5 +1,5 @@
 // Cookie Kingdom — configure these two values from your Supabase project.
-const SUPABASE_URL = "https://https://npjoawnnnvrfibjgerqy.supabase.co/";
+const SUPABASE_URL = "https://npjoawnnnvrfibjgerqy.supabase.co/";
 const SUPABASE_ANON_KEY = "sb_publishable_6zr26hgVBY4eEu6hI92-nA_FdpATxs1";
 const configured = !SUPABASE_URL.includes("YOUR_PROJECT") && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
 const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
